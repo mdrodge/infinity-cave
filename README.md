@@ -1,0 +1,56 @@
+# Infinity Cave — 26.3 self-patched fork
+
+Mat's fork of **Infinity Cave 0.92** (Fabric), patched to run on **Minecraft 26.3**. There is no
+official 26.3 build (upstream newest is 0.92 targeting 26.2), so this jar is self-patched with a
+Python patch chain — no JDK required.
+
+| | |
+|---|---|
+| Upstream | [Frozeh/infinity-cave](https://github.com/Frozeh/infinity-cave) · Modrinth `DEq97NAA` · CurseForge project **951204** · LGPLv3 |
+| Base | `infinity-cave-0.92+26.3-fabric.jar` (official 0.92 jar + patch chain) |
+| Build | **v13** — deployed on our server 2026-11-28, approved |
+| md5 | `804312819a87ce78c1141d3d9f50d92a` |
+| File | `mods/infinity-cave-0.92+26.3-fabric.jar` (7.7 MB) |
+
+The mod's datapack is **embedded in the jar** (`resourcepacks/infinity-cave/` and
+`resourcepacks/infinity-cave-terralith/` — 6362 entries total). Nothing else needs to be shipped
+alongside it.
+
+## What the patch chain does
+
+- **v10** (`patch_chain/patch_ic10_26.py`) — the 26.2→26.3 data-format migration: loot-table
+  `TagEntry` renames, provider-slot conversions, predicate/advancement codec changes, mcfunction
+  syntax (`item modify` → `type:`, particle string form, loot condition objects).
+- **v12** (`patch_chain/patch_ic12_26.py`) — two silent-data-loss fixes found by JVM codec
+  round-tripping: exact-value predicates (`{"exact":N}` → bare number, 94 sites) and score-provider
+  `scale` → `floor_div` equivalents (202 sites).
+- **v13** (`patch_chain/patch_ic13_26.py`) — Mat's preferences, layers on v12:
+  - **P7**: sulfide-caves biome `water_color` → vanilla blue (`4159204` / `#3f76e4`); IC's green
+    grass/foliage (`3866396`) kept. Applied to **both** `infinity-cave` and `infinity-cave-terralith`
+    variants.
+  - **P8**: `toxic_water.mcfunction` reduced to revoke-only — the poison effect is muted, the
+    advancement trigger still fires.
+
+`patch_chain/classfile.py` is the shared Java class-file parser all scripts use. The scripts are
+reference material for how each patch was made; superseded intermediate jars (v11, v12 archive, etc.)
+are not in this repo.
+
+## Known bugs & deviations from upstream
+
+1. **Toxic ooze (worked around, not fixed).** In sulfide caves the toxic-water *effect* reaches far
+   beyond the visible radius of the liquid, poisoning players who aren't touching it. Instead of
+   fixing the radius, toxicity was pulled entirely (P8: poison muted) and the water tint changed to
+   normal vanilla blue to match (P7) — with the water no longer toxic, green water made no sense.
+   The underlying effect-radius bug is still unfixed upstream-style.
+2. **Sneezer `toxic_cloud` (poison 5) and `acid_shield` (poison 10) are deliberately left live** —
+   only the standing-in-water toxic effect was muted. Open question whether these should go too.
+3. **Other bugs may exist** — we haven't found them all; the fork is boot-proven on our server but
+   not exhaustively tested.
+4. **Not in any future upstream build:** the P7/P8 preferences above. If an official 26.3+ build ever
+   lands (watch CurseForge 951204 / Modrinth), diff it against v13 before adopting — v13 carries
+   these deviations on purpose.
+
+## 26.4 status
+
+A 26.4 port is in progress separately (upstream 0.93 ships as a datapack-only release; our v13
+preferences must be re-applied to it). It will land on the **`26.4` branch** of this repo.
