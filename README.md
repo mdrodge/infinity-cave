@@ -43,7 +43,8 @@ are not in this repo.
    normal vanilla blue to match (P7) — with the water no longer toxic, green water made no sense.
    The underlying effect-radius bug is still unfixed upstream-style.
 2. **Sneezer `toxic_cloud` (poison 5) and `acid_shield` (poison 10) are deliberately left live** —
-   only the standing-in-water toxic effect was muted. Open question whether these should go too.
+   only the standing-in-water toxic effect was muted. **Closed (Mat, 2027-01-01):** all three poison
+   mechanics work fine on the server; keep them as-is.
 3. **Other bugs may exist** — we haven't found them all; the fork is boot-proven on our server but
    not exhaustively tested.
 4. **Not in any future upstream build:** the P7/P8 preferences above. If an official 26.3+ build ever
