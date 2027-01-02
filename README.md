@@ -61,6 +61,19 @@ override pack corrects it without touching the jar:
 Installed on the server as `world/datapacks/ic_return_fix` (overrides the mod's embedded pack).
 Live `pack.mcmeta` is `min_format/max_format 121`.
 
+### `molten_hammer_fix` — standalone spawn table for the molten hammer (fight-club era fix)
+
+The molten hammer item is a `minecraft:music_disc_11` base with IC custom data, which originally
+made it **jukebox-playable**. This pack defines a `molten_hammer:molten_hammer` loot table that
+strips `jukebox_playable` (via the `!jukebox_playable` component), created for the fight-club
+context.
+
+**Status note (2027-01-02):** the official 26.3 build (0.92+26.3) already carries the identical
+component set — the strip is in-jar — so this override is **redundant for drops** (the hammer
+works without it) and remains only as a shorter standalone spawn id:
+`/loot give @s molten_hammer:molten_hammer`. Kept for reference and for the fight-club/boss-arena
+rework, which will run on 26.4 (the 0.93 base already contains the strip too).
+
 ## Known bugs & deviations from upstream
 
 1. **Toxic ooze (worked around, not fixed).** In sulfide caves the toxic-water *effect* reaches far

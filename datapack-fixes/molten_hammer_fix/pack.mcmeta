@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Fight club molten hammer fix: strip jukebox_playable",
+    "min_format": 121,
+    "max_format": 121
+  }
+}
