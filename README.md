@@ -1,5 +1,10 @@
 # Infinity Cave — 26.3 self-patched fork
 
+> **⚠ AI SLOP NOTICE:** The patch chain (Python scripts in `patch_chain/`, no JDK needed) and
+> this fork's maintenance were produced by an AI agent using **Qwen local AI models**, working
+> from decisions made by Mat. The underlying mod is Frozeh's (LGPLv3); the 26.3 port patches
+> should be treated as **AI slop** — proven on the server, not hand-polished.
+
 Mat's fork of **Infinity Cave 0.92** (Fabric), patched to run on **Minecraft 26.3**. There is no
 official 26.3 build (upstream newest is 0.92 targeting 26.2), so this jar is self-patched with a
 Python patch chain — no JDK required.
@@ -24,7 +29,7 @@ alongside it.
 - **v12** (`patch_chain/patch_ic12_26.py`) — two silent-data-loss fixes found by JVM codec
   round-tripping: exact-value predicates (`{"exact":N}` → bare number, 94 sites) and score-provider
   `scale` → `floor_div` equivalents (202 sites).
-- **v13** (`patch_chain/patch_ic13_26.py`) — Mat's preferences, layers on v12:
+- **v13** (`patch_chain/patch_ic13_26.py`) — per design decisions agreed with Mat, layers on v12:
   - **P7**: sulfide-caves biome `water_color` → vanilla blue (`4159204` / `#3f76e4`); IC's green
     grass/foliage (`3866396`) kept. Applied to **both** `infinity-cave` and `infinity-cave-terralith`
     variants.
