@@ -40,6 +40,27 @@ alongside it.
 reference material for how each patch was made; superseded intermediate jars (v11, v12 archive, etc.)
 are not in this repo.
 
+## Datapack fixes (`datapack-fixes/`)
+
+Fixes shipped as **separate override datapacks** (they ride on top of the mod's embedded
+datapack — they are not baked into the jar).
+
+### `ic_return_fix` — return-mechanic item handling (26.3)
+
+The mod's embedded `return` path was built against 26.2 data formats and broke on 26.3. This
+override pack corrects it without touching the jar:
+
+- `set_item.mcfunction` / `set_item_off.mcfunction`: the broken item-modify
+  `{"function": "minecraft:set_components", ...}` form → the 26.3 `{"type": ...}` form.
+- `check.mcfunction`: rewrites the slot restore so each slot is routed by whether it carries
+  components — with components → the fixed `set_item`/`set_item_off`, without → the new
+  `_plain` variants (`set_item_plain` / `set_item_off_plain`), which do a bare
+  `$item replace` and don't fail on component-less stacks.
+- `delayed_conditional_1t.mcfunction`: unchanged from the jar (kept for completeness).
+
+Installed on the server as `world/datapacks/ic_return_fix` (overrides the mod's embedded pack).
+Live `pack.mcmeta` is `min_format/max_format 121`.
+
 ## Known bugs & deviations from upstream
 
 1. **Toxic ooze (worked around, not fixed).** In sulfide caves the toxic-water *effect* reaches far
