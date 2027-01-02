@@ -5,9 +5,13 @@
 > underlying mod is Frozeh's (LGPLv3); the 26.3 port patches should be treated as **AI slop** —
 > proven on the server, not hand-polished.
 
-A fork of **Infinity Cave 0.92** (Fabric), patched to run on **Minecraft 26.3**. There is no
-official 26.3 build (upstream newest is 0.92 targeting 26.2), so this jar is self-patched with a
-Python patch chain — no JDK required.
+A fork of **Infinity Cave 0.92** (Fabric), patched to run on **Minecraft 26.3** with a Python
+patch chain — no JDK required.
+
+> **➡ PICK THE OFFICIAL 26.3 BUILD WHEN YOU CAN.** Since **December 9th** there is an **official
+> 26.3 version** of Infinity Cave published by Frozeh — use **that** as your first choice. This
+> repo's patched jar was built while no official 26.3 build existed (it predates the official
+> release) and is kept here for provenance, for servers already running it, and as a fallback.
 
 | | |
 |---|---|
